@@ -8,7 +8,7 @@ originals under `.claude/skills/` were touched; these are fresh, separate files.
 Copy each folder into your own `.claude/skills/` (global `~/.claude/skills/` or a project's local one).
 Each `SKILL.md` has real frontmatter (`name` + `description`) so it loads like any other skill.
 
-## What's in here (37 skills)
+## What's in here (38 skills)
 
 **Session bootstrap (load this FIRST):**
 preload — Rule Zero: at every session start + after every compaction, fresh-slate your shells, reload all
@@ -33,6 +33,10 @@ dac, dac-boost, code-conversion, replication-process, wins
 
 **Tone / output hygiene:**
 CLEAN-LANGUAGE-ONLY, DONT-TALK-NEGATIVE, emojis, infographic
+
+**Browser automation:**
+chrome — undetectable, human-like Chrome automation via chrome-mcp + human.mjs (the engine ships in
+`chrome/references/human.mjs`)
 
 **Process hygiene:**
 ALWAYS-USE-BACKGROUND-SHELLS, STOP-WRITING-TO-MEMORY-ALWAYS-PROGRESS-LOG-INSTEAD, log, keepalive,
