@@ -8,7 +8,13 @@ originals under `.claude/skills/` were touched; these are fresh, separate files.
 Copy each folder into your own `.claude/skills/` (global `~/.claude/skills/` or a project's local one).
 Each `SKILL.md` has real frontmatter (`name` + `description`) so it loads like any other skill.
 
-## What's in here (36 skills)
+## What's in here (37 skills)
+
+**Session bootstrap (load this FIRST):**
+preload — Rule Zero: at every session start + after every compaction, fresh-slate your shells, reload all
+the standing skills below, launch the heartbeat/reload/midnight timers, then brief. It lists only the skills
+in this repo.
+
 
 **Never-stop / never-ask / always-choose-the-grind posture:**
 STOP-STOPPING, STOP-GIVING-CHOICES, ALWAYS-CHOOSE-THE-GRIND, ONE-MINUTE-KEEP-GOING, beast-mode
