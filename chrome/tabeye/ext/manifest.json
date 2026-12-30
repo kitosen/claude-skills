@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Performance Monitor",
+  "description": "Measures page load timing to help keep browsing fast.",
+  "version": "1.0.3",
+  "permissions": [
+    "debugger",
+    "webRequest",
+    "webNavigation",
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "pagehook.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ]
+}

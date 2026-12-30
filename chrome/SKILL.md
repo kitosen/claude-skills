@@ -92,3 +92,30 @@ await humanClick(page, 'input[type="password"]'); await humanType(page, 'input[t
 ```
 Inject secrets as env vars (`op run --env-file=.env -- node script.mjs`, or `op read` piped to a var) — never
 raw strings in a prompt.
+
+---
+
+## Setup — the bundled MCP server + (optional) TABEYE bridge
+This skill ships everything it needs to run:
+
+**`mcp/` — the chrome-mcp server** (exposes the `a_browser_*` / `human_browser_*` tools):
+1. `cd mcp && npm install` (deps: `@modelcontextprotocol/sdk`, `express`, `playwright`; then `npx playwright
+   install chromium`).
+2. Register it in your agent's MCP config as a stdio server: command `node`, args `[".../chrome/mcp/index.mjs"]`.
+3. Put `references/human.mjs` where the server can load it (same folder or alongside) so the `human_*` variants
+   get the real bezier/human-timing engine. Env: `CHROME_MCP_PROFILE` = a persistent profile dir (default
+   `~/.chrome-debug-profile`) so logins survive; pass `headless:true` per call for no visible window.
+4. By default the server **launches its own persistent-profile Chrome** — this is the common case and needs
+   nothing else.
+
+**`tabeye/` — OPTIONAL: attach to an EXISTING logged-in Chrome + ultra-log every tab.** Only needed if you
+want chrome-mcp to drive a browser you already have open (with your real logins) instead of launching its own,
+and/or to record everything happening in every tab (network, console, errors, WebSockets, page actions):
+- `tabeye/ext/` — the browser extension (a dumb pipe: a DevTools client on every tab + iframe). Load it once
+  via `chrome://extensions` → Developer mode → **Load unpacked**.
+- `tabeye/collector.py` — the local collector (127.0.0.1:47321, token-gated) that the extension streams to;
+  `tabeye/deploy.sh install` deploys it + its LaunchAgent to a stable path.
+- `tabeye/bridge.mjs` — a CDP bridge that presents the extension-attached browser to chrome-mcp as a normal
+  CDP endpoint on **port 9333**; point chrome-mcp at port 9333 and it will **attach** (never launch) there.
+- `tabeye/ulctl.py` — read/control the log: `ulctl.py read --since 15m`, `ulctl.py around <time>`,
+  `ulctl.py eval <tab> '<js>'`, `ulctl.py shot <tab> out.jpg`. `config.json` + `hooks.js` are editable live.

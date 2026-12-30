@@ -1,0 +1,28 @@
+{
+  "attach": true,
+  "attachExclude": [
+    "chrome://",
+    "chrome-extension://",
+    "devtools://",
+    "https://chromewebstore.google.com",
+    "http://localhost:7341",
+    "http://127.0.0.1:7341"
+  ],
+  "autoAttachFrames": true,
+  "webRequest": "errors",
+  "webNav": true,
+  "cdpAll": false,
+  "bodyMatch": [],
+  "bodyMaxBytes": 65536,
+  "wsFullMatch": [],
+  "shedWsBytesPerSec": 2000000,
+  "shedWsSecs": 3,
+  "max_mb": 400,
+  "dropIssueCodes": [
+    "PerformanceIssue",
+    "CookieIssue"
+  ],
+  "dropKinds": [],
+  "dropLogText": [],
+  "bridge": 9333
+}

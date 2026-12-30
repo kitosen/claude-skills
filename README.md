@@ -35,8 +35,9 @@ dac, dac-boost, code-conversion, replication-process, wins
 CLEAN-LANGUAGE-ONLY, DONT-TALK-NEGATIVE, emojis, infographic
 
 **Browser automation:**
-chrome — undetectable, human-like Chrome automation via chrome-mcp + human.mjs (the engine ships in
-`chrome/references/human.mjs`)
+chrome — undetectable, human-like Chrome automation. Ships everything it needs: the human.mjs engine
+(`chrome/references/human.mjs`), the **chrome-mcp server** (`chrome/mcp/`), and the optional **TABEYE**
+attach-to-an-existing-browser + tab-logging bridge (`chrome/tabeye/`, extension + collector + CDP bridge).
 
 **Process hygiene:**
 ALWAYS-USE-BACKGROUND-SHELLS, STOP-WRITING-TO-MEMORY-ALWAYS-PROGRESS-LOG-INSTEAD, log, keepalive,
